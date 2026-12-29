@@ -1,0 +1,18 @@
+services:
+  muse-clarodrive-connector:
+    build: .
+    container_name: muse-clarodrive-connector
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - SESSION_STORE_PATH=/app/data/.claro-session.json
+    volumes:
+      - claro_session_data:/app/data
+
+volumes:
+  claro_session_data:
